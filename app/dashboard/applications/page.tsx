@@ -60,9 +60,9 @@ export default function JobApplicationsPage() {
                          <Briefcase className="w-6 h-6 text-purple-500" />
                       </div>
                       <div>
-                         <h3 className="text-xl font-black text-white">{app.roleTitle}</h3>
+                         <h3 className="text-xl font-black text-white">{app.role_title}</h3>
                          <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mt-1">
-                            <span>{new Date(app.createdAt).toLocaleString()}</span>
+                            <span>{new Date(app.created_at).toLocaleString()}</span>
                             <span>•</span>
                             <span className={`px-2 py-0.5 rounded uppercase tracking-widest ${
                               app.status === "PENDING" ? "bg-amber-500/20 text-amber-500" :
@@ -77,7 +77,7 @@ export default function JobApplicationsPage() {
                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
                        <div className="bg-white/5 p-3 rounded-xl border border-white/5">
                            <div className="text-[10px] font-black uppercase text-slate-500 tracking-widest mb-1">Ad və Soyad</div>
-                           <div className="font-bold text-white text-sm">{app.fullName}</div>
+                           <div className="font-bold text-white text-sm">{app.full_name}</div>
                        </div>
                        <div className="bg-white/5 p-3 rounded-xl border border-white/5">
                            <div className="text-[10px] font-black uppercase text-slate-500 tracking-widest mb-1">Email / Telefon</div>

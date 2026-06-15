@@ -28,7 +28,7 @@ export default function BookingWidget({
     setIsClient(true);
     
     if (product?.id) {
-      getReservedDates(product.id).then(res => {
+      getReservedDates(product.id).then((res: any) => {
         if (res.success && res.reservedDates) {
           const allDates: Date[] = [];
           res.reservedDates.forEach((range: any) => {
@@ -90,7 +90,7 @@ export default function BookingWidget({
       image: product.img || "",
       title: product.title || "",
       price: product.price || "0",
-      totalCost: theFinalAmount,
+      totalCost: Math.round(theFinalAmount),
       rentalDays: isSale ? 0 : reservationDays,
       transactionType: isSale ? "sale" : "rent",
       date: new Date().toLocaleDateString(),

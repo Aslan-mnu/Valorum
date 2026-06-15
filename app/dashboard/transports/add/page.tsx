@@ -18,12 +18,13 @@ export default function AddVehiclePage() {
    const [imgMode, setImgMode] = useState<"url" | "file">("url");
    const fileInputRef = useRef<HTMLInputElement>(null);
    
-   const CATEGORIES = [t.cat_sports, t.cat_suv, t.cat_electric, t.cat_exclusive, t.cat_all, "Economy"];
+    const CATEGORIES = [t.cat_sports, t.cat_suv, t.cat_electric, t.cat_exclusive, t.cat_all, "Economy"];
+    const STATUS_OPTIONS = ["satilir", "kiraye"];
 
-   const [formData, setFormData] = useState({
-      title: "",
-      category: CATEGORIES[0],
-      status: t.word_sale,
+    const [formData, setFormData] = useState({
+       title: "",
+       category: CATEGORIES[0],
+       status: "satilir",
       city: "",
       country: t.word_azerbaijan,
       price: "",
@@ -123,18 +124,18 @@ export default function AddVehiclePage() {
 
                   <div>
                      <label className="block text-xs font-black text-slate-500 uppercase tracking-widest mb-3">{t.admin_add_label_status}</label>
-                     <div className="flex gap-4 p-1 bg-black/40 border border-white/10 rounded-2xl">
-                        {[t.word_sale, t.word_rent].map(s => (
-                           <button 
-                             key={s}
-                             type="button"
-                             onClick={() => setFormData({...formData, status: s})}
-                             className={`flex-1 py-3 rounded-xl font-bold transition-all ${formData.status === s ? 'bg-rose-500 text-white' : 'text-slate-400 hover:text-white'}`}
-                           >
-                              {s}
-                           </button>
-                        ))}
-                     </div>
+                      <div className="flex gap-4 p-1 bg-black/40 border border-white/10 rounded-2xl">
+                         {STATUS_OPTIONS.map(s => (
+                            <button
+                              key={s}
+                              type="button"
+                              onClick={() => setFormData({...formData, status: s})}
+                              className={`flex-1 py-3 rounded-xl font-bold transition-all ${formData.status === s ? 'bg-rose-500 text-white' : 'text-slate-400 hover:text-white'}`}
+                            >
+                               {s === "satilir" ? t.word_sale : t.word_rent}
+                            </button>
+                         ))}
+                      </div>
                   </div>
 
                   <div>

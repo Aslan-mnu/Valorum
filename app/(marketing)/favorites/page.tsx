@@ -64,7 +64,7 @@ export default function FavoritesPage() {
     }
   };
 
-  const isSale = (status: string) => status === "Satış" || status === "Sale";
+  const isSale = (status: string) => status === "Satış" || status === "Sale" || status === "satilir";
 
   const shownProperties = tab === "vehicles" ? [] : properties;
   const shownVehicles = tab === "properties" ? [] : vehicles;

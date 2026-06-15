@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -84,8 +84,8 @@ function UpgradeModal({ isOpen, onClose, onUpgrade, t }: any) {
            <div className="hidden md:flex md:w-1/3 bg-gradient-to-br from-[#004E64] to-[#001D25] p-12 flex-col justify-end relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2" />
               <div className="relative z-10">
-                <h3 className="text-3xl font-black text-white leading-tight mb-4">Mükəmməlliyə addım atın.</h3>
-                <p className="text-white/60 font-medium">Valorum ilə biznesinizi qlobal səviyyəyə daşıyın.</p>
+                <h3 className="text-3xl font-black text-white leading-tight mb-4">MÃ¼kÉ™mmÉ™lliyÉ™ addÄ±m atÄ±n.</h3>
+                <p className="text-white/60 font-medium">Valorum ilÉ™ biznesinizi qlobal sÉ™viyyÉ™yÉ™ daÅŸÄ±yÄ±n.</p>
               </div>
            </div>
 
@@ -95,15 +95,15 @@ function UpgradeModal({ isOpen, onClose, onUpgrade, t }: any) {
                 {step === "plans" && (
                   <motion.div key="plans" initial={{ x: 20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -20, opacity: 0 }} className="space-y-8">
                      <div className="mb-8">
-                        <h2 className="text-3xl font-black text-white mb-2">Plan Seçin</h2>
-                        <p className="text-slate-400">Biznesiniz üçün ən uyğun tərəfdaşlıq modelini seçin.</p>
+                        <h2 className="text-3xl font-black text-white mb-2">Plan SeÃ§in</h2>
+                        <p className="text-slate-400">Biznesiniz Ã¼Ã§Ã¼n É™n uyÄŸun tÉ™rÉ™fdaÅŸlÄ±q modelini seÃ§in.</p>
                      </div>
 
                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div className="bg-white/5 border border-amber-500/20 rounded-3xl p-6 hover:border-amber-500/50 transition-all group flex flex-col">
                            <div className="flex justify-between items-start mb-6">
                               <div>
-                                <h4 className="text-xl font-black text-white">Pro Tərəfdaş</h4>
+                                <h4 className="text-xl font-black text-white">Pro TÉ™rÉ™fdaÅŸ</h4>
                                 <div className="mt-1 flex items-baseline gap-1">
                                    <span className="text-2xl font-black text-amber-500">$199</span>
                                    <span className="text-xs text-slate-500 font-bold">/ ay</span>
@@ -115,11 +115,11 @@ function UpgradeModal({ isOpen, onClose, onUpgrade, t }: any) {
                            </div>
                            <ul className="space-y-3 mb-8 flex-1">
                               {[
-                                "50-yə qədər aktiv elan",
-                                "Ətraflı analitik & hesabatlar",
-                                "Prioritet dəstək (24h)",
-                                "Premium Valorum Nişanı",
-                                "Öne çıxan elan hüququ",
+                                "50-yÉ™ qÉ™dÉ™r aktiv elan",
+                                "ÆtraflÄ± analitik & hesabatlar",
+                                "Prioritet dÉ™stÉ™k (24h)",
+                                "Premium Valorum NiÅŸanÄ±",
+                                "Ã–ne Ã§Ä±xan elan hÃ¼ququ",
                                 "Dedicated account manager"
                               ].map((item, i) => (
                                 <li key={i} className="flex items-center gap-2 text-xs font-bold text-slate-300">
@@ -127,15 +127,15 @@ function UpgradeModal({ isOpen, onClose, onUpgrade, t }: any) {
                                 </li>
                               ))}
                            </ul>
-                           <button onClick={handleProStart} className="w-full py-3 bg-amber-500 hover:bg-amber-400 text-black font-black uppercase tracking-widest rounded-xl transition-all">Başla</button>
+                           <button onClick={handleProStart} className="w-full py-3 bg-amber-500 hover:bg-amber-400 text-black font-black uppercase tracking-widest rounded-xl transition-all">BaÅŸla</button>
                         </div>
 
                         <div className="bg-white/5 border border-white/5 rounded-3xl p-6 hover:border-white/20 transition-all flex flex-col">
                            <div className="flex justify-between items-start mb-6">
                               <div>
-                                <h4 className="text-xl font-black text-white">Elite Tərəfdaş</h4>
+                                <h4 className="text-xl font-black text-white">Elite TÉ™rÉ™fdaÅŸ</h4>
                                 <div className="mt-1">
-                                   <span className="text-2xl font-black text-white">Fərdi qiymət</span>
+                                   <span className="text-2xl font-black text-white">FÉ™rdi qiymÉ™t</span>
                                 </div>
                               </div>
                               <div className="p-2 bg-white/5 rounded-xl">
@@ -145,18 +145,18 @@ function UpgradeModal({ isOpen, onClose, onUpgrade, t }: any) {
                            <ul className="space-y-3 mb-8 flex-1">
                               {[
                                 "Limitsiz elan",
-                                "API inteqrasiyası",
-                                "Xüsusi brend səhifəsi",
-                                "Co-marketing imkanları",
+                                "API inteqrasiyasÄ±",
+                                "XÃ¼susi brend sÉ™hifÉ™si",
+                                "Co-marketing imkanlarÄ±",
                                 "Dedicated team",
-                                "SLA zəmanəti"
+                                "SLA zÉ™manÉ™ti"
                               ].map((item, i) => (
                                 <li key={i} className="flex items-center gap-2 text-xs font-bold text-slate-400">
                                    <CheckCircle2 className="w-3.5 h-3.5 text-slate-600" /> {item}
                                 </li>
                               ))}
                            </ul>
-                           <button onClick={handleEliteContact} className="w-full py-3 bg-white/10 hover:bg-white/20 text-white font-black uppercase tracking-widest rounded-xl transition-all">Bizimlə Əlaqə</button>
+                           <button onClick={handleEliteContact} className="w-full py-3 bg-white/10 hover:bg-white/20 text-white font-black uppercase tracking-widest rounded-xl transition-all">BizimlÉ™ ÆlaqÉ™</button>
                         </div>
                      </div>
                   </motion.div>
@@ -165,15 +165,15 @@ function UpgradeModal({ isOpen, onClose, onUpgrade, t }: any) {
                 {step === "payment" && (
                    <motion.div key="payment" initial={{ x: 20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -20, opacity: 0 }}>
                       <button onClick={() => setStep("plans")} className="flex items-center gap-2 text-xs font-black text-slate-500 hover:text-white uppercase tracking-widest mb-6">
-                        <X className="w-4 h-4 rotate-45" /> Geri Qayıt
+                        <X className="w-4 h-4 rotate-45" /> Geri QayÄ±t
                       </button>
-                      <h2 className="text-3xl font-black text-white mb-2">Ödəniş</h2>
-                      <p className="text-slate-400 mb-8">Abunəliyi tamamlamaq üçün kart məlumatlarınızı daxil edin.</p>
+                      <h2 className="text-3xl font-black text-white mb-2">Ã–dÉ™niÅŸ</h2>
+                      <p className="text-slate-400 mb-8">AbunÉ™liyi tamamlamaq Ã¼Ã§Ã¼n kart mÉ™lumatlarÄ±nÄ±zÄ± daxil edin.</p>
                       
                       <div className="bg-white/5 border border-white/10 rounded-3xl p-6 max-w-md">
                          <form onSubmit={handlePaymentSubmit} className="space-y-4">
                             <div>
-                               <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1 block">Kart Nömrəsi</label>
+                               <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1 block">Kart NÃ¶mrÉ™si</label>
                                <input 
                                 required 
                                 type="text"
@@ -193,7 +193,7 @@ function UpgradeModal({ isOpen, onClose, onUpgrade, t }: any) {
                               </div>
                             </div>
                             <button disabled={loading} type="submit" className="w-full py-4 mt-4 bg-amber-500 hover:bg-amber-400 text-black font-black uppercase tracking-widest rounded-xl transition-all shadow-xl shadow-amber-500/20">
-                               {loading ? "Gözləyin..." : "Ödənişi Tamamla ($199)"}
+                               {loading ? "GÃ¶zlÉ™yin..." : "Ã–dÉ™niÅŸi Tamamla ($199)"}
                             </button>
                          </form>
                       </div>
@@ -203,26 +203,26 @@ function UpgradeModal({ isOpen, onClose, onUpgrade, t }: any) {
                 {step === "contact" && (
                    <motion.div key="contact" initial={{ x: 20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -20, opacity: 0 }}>
                       <button onClick={() => setStep("plans")} className="flex items-center gap-2 text-xs font-black text-slate-500 hover:text-white uppercase tracking-widest mb-6">
-                        <X className="w-4 h-4 rotate-45" /> Geri Qayıt
+                        <X className="w-4 h-4 rotate-45" /> Geri QayÄ±t
                       </button>
-                      <h2 className="text-3xl font-black text-white mb-2">Elite Tərəfdaşlıq</h2>
-                      <p className="text-slate-400 mb-8">Məlumatlarınızı daxil edin, elit komandamız sizinlə əlaqə saxlayacaq.</p>
+                      <h2 className="text-3xl font-black text-white mb-2">Elite TÉ™rÉ™fdaÅŸlÄ±q</h2>
+                      <p className="text-slate-400 mb-8">MÉ™lumatlarÄ±nÄ±zÄ± daxil edin, elit komandamÄ±z sizinlÉ™ É™laqÉ™ saxlayacaq.</p>
                       
                       <form onSubmit={handleContactSubmit} className="space-y-4 max-w-md">
                          <div>
-                            <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1 block">Ad və Soyad</label>
+                            <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1 block">Ad vÉ™ Soyad</label>
                             <input required value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} type="text" className="w-full bg-black/40 border border-white/10 rounded-xl px-5 py-3.5 text-white font-bold" />
                          </div>
                          <div>
-                            <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1 block">Əlaqə Nömrəsi</label>
+                            <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1 block">ÆlaqÉ™ NÃ¶mrÉ™si</label>
                             <input required value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} type="text" className="w-full bg-black/40 border border-white/10 rounded-xl px-5 py-3.5 text-white font-bold" />
                          </div>
                          <div>
-                            <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1 block">Əlavə Qeyd</label>
+                            <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1 block">ÆlavÉ™ Qeyd</label>
                             <textarea value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})} rows={3} className="w-full bg-black/40 border border-white/10 rounded-xl px-5 py-3.5 text-white font-bold resize-none" />
                          </div>
                          <button disabled={loading} type="submit" className="w-full py-4 mt-2 bg-white hover:bg-slate-100 text-black font-black uppercase tracking-widest rounded-xl transition-all">
-                            {loading ? "Göndərilir..." : "Müraciəti Göndər"}
+                            {loading ? "GÃ¶ndÉ™rilir..." : "MÃ¼raciÉ™ti GÃ¶ndÉ™r"}
                          </button>
                       </form>
                    </motion.div>
@@ -234,14 +234,14 @@ function UpgradeModal({ isOpen, onClose, onUpgrade, t }: any) {
                          <CheckCircle2 className="w-10 h-10 text-emerald-500" />
                       </div>
                       <h2 className="text-3xl font-black text-white mb-4">
-                        {planType === "PRO" ? t.upgrade_success : "Müraciətiniz qəbul edildi!"}
+                        {planType === "PRO" ? t.upgrade_success : "MÃ¼raciÉ™tiniz qÉ™bul edildi!"}
                       </h2>
                       <p className="text-slate-400 mb-10 max-w-sm">
                         {planType === "PRO" 
-                          ? "Artıq bütün Pro imkanlarından istifadə edə bilərsiniz." 
-                          : "Tezliklə sizinlə əlaqə saxlayacağıq. Bizi seçdiyiniz üçün təşəkkür edirik!"}
+                          ? "ArtÄ±q bÃ¼tÃ¼n Pro imkanlarÄ±ndan istifadÉ™ edÉ™ bilÉ™rsiniz." 
+                          : "TezliklÉ™ sizinlÉ™ É™laqÉ™ saxlayacaÄŸÄ±q. Bizi seÃ§diyiniz Ã¼Ã§Ã¼n tÉ™ÅŸÉ™kkÃ¼r edirik!"}
                       </p>
-                      <button onClick={onClose} className="px-10 py-4 bg-zinc-800 hover:bg-zinc-700 text-white font-black uppercase tracking-widest rounded-xl transition-all">Bağla</button>
+                      <button onClick={onClose} className="px-10 py-4 bg-zinc-800 hover:bg-zinc-700 text-white font-black uppercase tracking-widest rounded-xl transition-all">BaÄŸla</button>
                    </motion.div>
                 )}
               </AnimatePresence>
@@ -266,7 +266,7 @@ export default function SellerDashboard() {
   const [title, setTitle] = useState("");
   const [country, setCountry] = useState(UNIQUE_COUNTRIES[0]);
   const [city, setCity] = useState(COUNTRY_CITIES[UNIQUE_COUNTRIES[0]][0]);
-  const [status, setStatus] = useState("Satış");
+  const [status, setStatus] = useState("SatÄ±ÅŸ");
   const [price, setPrice] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
   const [error, setError] = useState("");
@@ -338,7 +338,7 @@ export default function SellerDashboard() {
     setError("");
 
     if (!title || !price || !category) {
-      setError("Lütfən bütün tələb olunan sahələri doldurun.");
+      setError("LÃ¼tfÉ™n bÃ¼tÃ¼n tÉ™lÉ™b olunan sahÉ™lÉ™ri doldurun.");
       setTimeout(() => setError(""), 3000);
       return;
     }
@@ -375,7 +375,7 @@ export default function SellerDashboard() {
       return;
     }
 
-    setSuccessMsg("Məhsul uğurla bazara çıxarıldı!");
+    setSuccessMsg("MÉ™hsul uÄŸurla bazara Ã§Ä±xarÄ±ldÄ±!");
     resetForm();
     loadItems();
     
@@ -415,7 +415,7 @@ export default function SellerDashboard() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 border-b border-white/10 pb-8 gap-8">
            <div className="flex-1">
               <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-4xl md:text-5xl font-black text-white">Satıcı Paneli</h1>
+                <h1 className="text-4xl md:text-5xl font-black text-white">SatÄ±cÄ± Paneli</h1>
                 <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${
                   userPlan === 'PRO' ? 'bg-amber-500/10 border-amber-500/50 text-amber-500' : 
                   userPlan === 'ELITE' ? 'bg-purple-500/10 border-purple-500/50 text-purple-400' : 
@@ -426,7 +426,7 @@ export default function SellerDashboard() {
                    t.plan_basic || "BASIC PLAN"}
                 </span>
               </div>
-              <p className="text-slate-400">Şəxsi elanlarınızı, mülk və avtomobillərinizi buradan idarə edin.</p>
+              <p className="text-slate-400">ÅžÉ™xsi elanlarÄ±nÄ±zÄ±, mÃ¼lk vÉ™ avtomobillÉ™rinizi buradan idarÉ™ edin.</p>
            </div>
            
            <div className="w-full md:w-64 bg-black/40 border border-white/10 rounded-2xl p-4 flex flex-col gap-3">
@@ -455,13 +455,13 @@ export default function SellerDashboard() {
                   onClick={() => setActiveTab("items")}
                   className={`px-8 py-3 rounded-full text-sm font-bold uppercase tracking-widest transition-all ${activeTab === 'items' ? 'bg-amber-500 text-black shadow-lg shadow-amber-500/20' : 'text-slate-400 hover:text-white'}`}
               >
-                Mənim Elanlarım
+                MÉ™nim ElanlarÄ±m
               </button>
               <button 
                   onClick={() => setActiveTab("add")}
                   className={`px-8 py-3 rounded-full text-sm font-bold uppercase tracking-widest transition-all ${activeTab === 'add' ? 'bg-amber-500 text-black shadow-lg shadow-amber-500/20' : 'text-slate-400 hover:text-white'}`}
               >
-                Yeni Əlavə Et
+                Yeni ÆlavÉ™ Et
               </button>
             </div>
         </div>
@@ -496,7 +496,7 @@ export default function SellerDashboard() {
                     <Plus className="w-8 h-8 text-slate-500" />
                    </div>
                    <h3 className="text-xl font-black text-white mb-2">Elan yoxdur</h3>
-                   <p className="text-slate-400 max-w-xs">Heç bir mülk və ya avtomobil satışa çıxarmamısınız.</p>
+                   <p className="text-slate-400 max-w-xs">HeÃ§ bir mÃ¼lk vÉ™ ya avtomobil satÄ±ÅŸa Ã§Ä±xarmamÄ±sÄ±nÄ±z.</p>
                  </div>
               )}
            </motion.div>
@@ -542,7 +542,7 @@ export default function SellerDashboard() {
                       className={`flex-1 py-6 border rounded-3xl flex flex-col items-center justify-center gap-3 transition-all ${productType === 'property' ? 'bg-amber-500/10 border-amber-500 text-amber-500 shadow-lg shadow-amber-500/5' : 'bg-black/30 border-white/5 text-slate-400 hover:bg-black/50'}`}
                     >
                       <Building2 className="w-10 h-10" />
-                      <span className="font-black text-[10px] tracking-widest uppercase">Mülk (Ev/Sahə)</span>
+                      <span className="font-black text-[10px] tracking-widest uppercase">MÃ¼lk (Ev/SahÉ™)</span>
                     </button>
                     <button 
                       onClick={() => setProductType("transport")}
@@ -555,12 +555,12 @@ export default function SellerDashboard() {
 
                   <form onSubmit={handleCreate} className="space-y-6">
                     <div>
-                      <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">Başlıq</label>
-                      <input required value={title} onChange={(e) => setTitle(e.target.value)} type="text" placeholder="Məs: Möhtəşəm Şəhər Görüntülü Villa" className="w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4.5 focus:outline-none focus:border-amber-500 text-white font-bold transition-colors" />
+                      <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">BaÅŸlÄ±q</label>
+                      <input required value={title} onChange={(e) => setTitle(e.target.value)} type="text" placeholder="MÉ™s: MÃ¶htÉ™ÅŸÉ™m ÅžÉ™hÉ™r GÃ¶rÃ¼ntÃ¼lÃ¼ Villa" className="w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4.5 focus:outline-none focus:border-amber-500 text-white font-bold transition-colors" />
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">Şəkil Seç & Çək</label>
+                      <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">ÅžÉ™kil SeÃ§ & Ã‡É™k</label>
                       <div className="flex items-center gap-5">
                         <div 
                             onClick={() => fileInputRef.current?.click()}
@@ -572,12 +572,12 @@ export default function SellerDashboard() {
                             <Camera className="w-7 h-7 text-slate-600 group-hover:text-amber-500 transition-colors" />
                           )}
                           <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                            <span className="text-[10px] uppercase font-black text-white tracking-widest">Dəyiş</span>
+                            <span className="text-[10px] uppercase font-black text-white tracking-widest">DÉ™yiÅŸ</span>
                           </div>
                         </div>
                         <div className="flex-1">
-                          <p className="text-sm font-black text-slate-300">Qalereyadan seçin</p>
-                          <p className="text-xs text-slate-500 mt-1 font-medium">Format: JPG, PNG. Yalnız yüksək keyfiyyətli şəkillər.</p>
+                          <p className="text-sm font-black text-slate-300">Qalereyadan seÃ§in</p>
+                          <p className="text-xs text-slate-500 mt-1 font-medium">Format: JPG, PNG. YalnÄ±z yÃ¼ksÉ™k keyfiyyÉ™tli ÅŸÉ™killÉ™r.</p>
                         </div>
                         <input type="file" accept="image/*" capture="environment" ref={fileInputRef} onChange={handleImageUpload} className="hidden" />
                       </div>
@@ -586,19 +586,19 @@ export default function SellerDashboard() {
                     <div>
                       <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">Kateqoriya</label>
                       <select required value={category} onChange={(e) => setCategory(e.target.value)} className="w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4.5 focus:outline-none focus:border-amber-500 text-white font-bold appearance-none cursor-pointer">
-                        <option value="" disabled>Kateqoriya Seçin</option>
+                        <option value="" disabled>Kateqoriya SeÃ§in</option>
                         {productType === "property" ? (
                           <>
                             <option value="Premium Villalar">Premium Villalar</option>
                             <option value="Penthaus">Penthaus</option>
-                            <option value="Ağıllı Evlər">Ağıllı Evlər</option>
-                            <option value="Dəniz Mənzərəli">Dəniz Mənzərəli</option>
+                            <option value="AÄŸÄ±llÄ± EvlÉ™r">AÄŸÄ±llÄ± EvlÉ™r</option>
+                            <option value="DÉ™niz MÉ™nzÉ™rÉ™li">DÉ™niz MÉ™nzÉ™rÉ™li</option>
                           </>
                         ) : (
                           <>
                             <option value="Elektrik (EV)">Elektrik (EV)</option>
                             <option value="Premium Sedan">Premium Sedan</option>
-                            <option value="Sport Maşınlar">Sport Maşınlar</option>
+                            <option value="Sport MaÅŸÄ±nlar">Sport MaÅŸÄ±nlar</option>
                             <option value="SUV">SUV</option>
                           </>
                         )}
@@ -607,13 +607,13 @@ export default function SellerDashboard() {
 
                     <div className="grid grid-cols-2 gap-5">
                       <div>
-                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">Ölkə</label>
+                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">Ã–lkÉ™</label>
                         <select value={country} onChange={(e) => handleCountryChange(e.target.value)} className="w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4.5 focus:outline-none focus:border-amber-500 text-white font-bold appearance-none cursor-pointer">
                           {UNIQUE_COUNTRIES.map(c => <option key={c} value={c}>{c}</option>)}
                         </select>
                       </div>
                       <div>
-                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">Şəhər</label>
+                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">ÅžÉ™hÉ™r</label>
                         <select value={city} onChange={(e) => setCity(e.target.value)} className="w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4.5 focus:outline-none focus:border-amber-500 text-white font-bold appearance-none cursor-pointer">
                           {COUNTRY_CITIES[country]?.map((c: string) => <option key={c} value={c}>{c}</option>)}
                         </select>
@@ -624,12 +624,12 @@ export default function SellerDashboard() {
                       <div>
                         <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">Status</label>
                         <select value={status} onChange={(e) => setStatus(e.target.value)} className="w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4.5 focus:outline-none focus:border-amber-500 text-white font-bold appearance-none cursor-pointer">
-                          <option value="Satış">Satış</option>
-                          <option value="İcarə">İcarə</option>
+                          <option value="SatÄ±ÅŸ">SatÄ±ÅŸ</option>
+                          <option value="Ä°carÉ™">Ä°carÉ™</option>
                         </select>
                       </div>
                       <div>
-                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">Qiymət ($)</label>
+                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">QiymÉ™t ($)</label>
                         <div className="relative">
                           <DollarSign className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                           <input required value={price} onChange={(e) => setPrice(e.target.value.replace(/\D/g, ''))} type="text" placeholder="150000" className="w-full bg-black/40 border border-white/10 rounded-2xl pl-14 pr-6 py-4.5 focus:outline-none focus:border-amber-500 text-white font-bold" />
@@ -659,7 +659,7 @@ export default function SellerDashboard() {
                           <input required value={battery} onChange={(e) => setBattery(e.target.value.replace(/\D/g, ''))} type="text" placeholder="100%" className="w-full bg-black/40 border border-white/10 rounded-2xl px-4 py-4.5 focus:outline-none focus:border-amber-500 text-white font-bold text-center" />
                         </div>
                         <div>
-                          <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block text-center">Güc (HP)</label>
+                          <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block text-center">GÃ¼c (HP)</label>
                           <input required value={power} onChange={(e) => setPower(e.target.value.replace(/\D/g, ''))} type="text" placeholder="500" className="w-full bg-black/40 border border-white/10 rounded-2xl px-4 py-4.5 focus:outline-none focus:border-amber-500 text-white font-bold text-center" />
                         </div>
                         <div>
@@ -670,8 +670,8 @@ export default function SellerDashboard() {
                     )}
 
                     <div>
-                      <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">Detallı Təsvir</label>
-                      <textarea required value={desc} onChange={(e) => setDesc(e.target.value)} rows={4} placeholder="Məhsul haqqında geniş və cəlbedici məlumat yazın..." className="w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-5 focus:outline-none focus:border-amber-500 text-white font-medium resize-none shadow-inner" />
+                      <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 block">DetallÄ± TÉ™svir</label>
+                      <textarea required value={desc} onChange={(e) => setDesc(e.target.value)} rows={4} placeholder="MÉ™hsul haqqÄ±nda geniÅŸ vÉ™ cÉ™lbedici mÉ™lumat yazÄ±n..." className="w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-5 focus:outline-none focus:border-amber-500 text-white font-medium resize-none shadow-inner" />
                     </div>
 
                     <button 
@@ -679,7 +679,7 @@ export default function SellerDashboard() {
                       disabled={loading}
                       className="w-full mt-4 bg-amber-500 hover:bg-amber-400 text-black font-black uppercase tracking-widest py-5 rounded-2xl transition-all shadow-[0_15px_30px_-10px_rgba(245,158,11,0.4)] hover:scale-[1.01] active:scale-95 disabled:opacity-50"
                     >
-                      {loading ? "Gözləyin..." : "Elanı Yerləşdir"}
+                      {loading ? "GÃ¶zlÉ™yin..." : "ElanÄ± YerlÉ™ÅŸdir"}
                     </button>
                   </form>
                 </div>
@@ -692,3 +692,4 @@ export default function SellerDashboard() {
     </div>
   );
 }
+

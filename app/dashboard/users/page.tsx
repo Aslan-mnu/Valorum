@@ -42,7 +42,7 @@ export default function AdminUsersPage() {
    const handleRequest = async (userId: string, action: "APPROVED" | "REJECTED") => {
       const res = await updateSellerRequest(userId, action);
       if (res.success) {
-        setUsers(users.map(u => u.id === userId ? { ...u, sellerRequestStatus: action, role: action === 'APPROVED' ? 'seller' : u.role } : u));
+        setUsers(users.map(u => u.id === userId ? { ...u, seller_request_status: action, role: action === 'APPROVED' ? 'seller' : u.role } : u));
       } else {
         alert("Xəta baş verdi.");
       }
@@ -90,8 +90,8 @@ export default function AdminUsersPage() {
                   </thead>
                   <tbody>
                      {users.map((item, idx) => {
-                        const daysLeft = item.planExpiresAt 
-                          ? Math.ceil((new Date(item.planExpiresAt).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
+                        const daysLeft = item.plan_expires_at 
+                          ? Math.ceil((new Date(item.plan_expires_at).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
                           : null;
 
                         return (
@@ -99,9 +99,9 @@ export default function AdminUsersPage() {
                              <td className="py-4 px-4">
                                 <div className="flex items-center gap-3">
                                   <div className="w-10 h-10 rounded-full bg-[#006B8A]/20 text-[#00A3CC] flex items-center justify-center font-bold">
-                                    {item.name ? item.name.charAt(0) : item.email?.charAt(0).toUpperCase()}
+                                    {(item.first_name || item.email)?.charAt(0).toUpperCase()}
                                   </div>
-                                  <span className="font-bold text-white">{item.name || "İstifadəçi"}</span>
+                                  <span className="font-bold text-white">{item.first_name || item.email || "İstifadəçi"}</span>
                                 </div>
                              </td>
                              <td className="py-4 px-4">
@@ -124,7 +124,7 @@ export default function AdminUsersPage() {
                                   <div className="flex flex-col gap-1">
                                     <span className="text-xs font-bold text-white flex items-center gap-2">
                                        <Calendar className="w-3 h-3 text-amber-500" />
-                                       {new Date(item.planExpiresAt).toLocaleDateString()}
+                                       {new Date(item.plan_expires_at).toLocaleDateString()}
                                     </span>
                                     <span className={`text-[9px] font-black uppercase tracking-tighter ${daysLeft <= 5 ? "text-red-500" : "text-emerald-500"}`}>
                                        {daysLeft} gün qalıb
@@ -135,7 +135,7 @@ export default function AdminUsersPage() {
                                 )}
                              </td>
                              <td className="py-4 px-4">
-                                {item.sellerRequestStatus === "PENDING" ? (
+                                 {item.seller_request_status === "PENDING" ? (
                                   <div className="flex gap-2">
                                      <button 
                                        onClick={() => handleRequest(item.id, "APPROVED")}
@@ -150,9 +150,9 @@ export default function AdminUsersPage() {
                                         Rədd et
                                      </button>
                                   </div>
-                                ) : item.sellerRequestStatus === "APPROVED" ? (
+                                ) : item.seller_request_status === "APPROVED" ? (
                                    <span className="text-[10px] font-black text-emerald-500 uppercase tracking-widest">Təsdiqləndi</span>
-                                ) : item.sellerRequestStatus === "REJECTED" ? (
+                                ) : item.seller_request_status === "REJECTED" ? (
                                    <span className="text-[10px] font-black text-red-500 uppercase tracking-widest">Rədd edildi</span>
                                 ) : (
                                    <span className="text-[10px] font-bold text-slate-600">Yoxdur</span>
@@ -179,8 +179,8 @@ export default function AdminUsersPage() {
                              </td>
                              <td className="py-4 px-4">
                                 <div className="flex items-center gap-2">
-                                    <span className={`w-2 h-2 rounded-full ${item.status === 'SuperAktiv' ? 'bg-red-500' : 'bg-emerald-500'}`} />
-                                    <span className="text-sm font-bold text-white uppercase tracking-widest">{item.status || "Active"}</span>
+                                    <span className={`w-2 h-2 rounded-full ${item.is_active ? 'bg-emerald-500' : 'bg-red-500'}`} />
+                                    <span className="text-sm font-bold text-white uppercase tracking-widest">{item.is_active ? "Active" : "Inactive"}</span>
                                 </div>
                              </td>
                           </tr>

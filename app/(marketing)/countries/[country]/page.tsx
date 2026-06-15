@@ -4,7 +4,7 @@ import { useEffect, useState, use } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, MapPin, Gauge, ShieldPlus, Battery, Star, Car, Globe, Building2, BedDouble, Bath, Square } from "lucide-react";
-import { getProperties, getVehicles } from "@/lib/actions";
+import { api } from "@/lib/api";
 import Footer from "@/components/common/Footer";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -17,15 +17,17 @@ export default function CountryPortfolioPage({ params }: { params: Promise<{ cou
 
   useEffect(() => {
     const fetchData = async () => {
-      const allProps = await getProperties();
-      const allVehicles = await getVehicles();
-      
-      const properties = allProps.filter((p: any) => p.country === countryName);
-      const vehicles = allVehicles.filter((v: any) => v.country === countryName);
+      const [propsRes, vehsRes] = await Promise.all([
+        api.get<any>('/properties/', { params: { is_sold: 'false', country: countryName, page_size: '100' }, auth: false }),
+        api.get<any>('/vehicles/', { params: { is_sold: 'false', country: countryName, page_size: '100' }, auth: false }),
+      ]);
+
+      const properties = (propsRes.results || propsRes || []);
+      const vehicles = (vehsRes.results || vehsRes || []);
 
       const mixed = [
-        ...properties.map((p: any) => ({ ...p, type: 'property' })),
-        ...vehicles.map((v: any) => ({ ...v, type: 'transport' }))
+        ...(Array.isArray(properties) ? properties : []).map((p: any) => ({ ...p, type: 'property' })),
+        ...(Array.isArray(vehicles) ? vehicles : []).map((v: any) => ({ ...v, type: 'transport' }))
       ].sort(() => Math.random() - 0.5);
       
       setMixedPortfolio(mixed);
@@ -51,7 +53,7 @@ export default function CountryPortfolioPage({ params }: { params: Promise<{ cou
     return enName;
   };
 
-  const isSale = (status: string) => status === "Satış" || status === "Sale";
+  const isSale = (status: string) => status === "Satış" || status === "Sale" || status === "satilir";
 
   return (
     <div className="min-h-screen bg-[#0a0a09] text-white pt-24 pb-12 flex flex-col relative overflow-hidden">

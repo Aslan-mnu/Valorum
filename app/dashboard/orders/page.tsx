@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -25,21 +25,21 @@ export default function AdminOrdersPage() {
 
    const filtered = orders.filter(i => 
      i.title?.toLowerCase().includes(search.toLowerCase()) || 
-     i.id?.toLowerCase().includes(search.toLowerCase()) ||
+     String(i.id).includes(search.toLowerCase()) ||
      i.user?.name?.toLowerCase().includes(search.toLowerCase()) ||
      i.user?.email?.toLowerCase().includes(search.toLowerCase())
    );
 
-   if (loading) return <div className="p-12 text-white font-black uppercase tracking-widest">Yüklənir...</div>;
+   if (loading) return <div className="p-12 text-white font-black uppercase tracking-widest">YÃ¼klÉ™nir...</div>;
 
    return (
       <div className="p-8 lg:p-12">
          <header className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
             <div>
                <motion.h1 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-4xl font-black text-white tracking-tight mb-2 flex items-center gap-3">
-                 <CalendarCheck className="w-8 h-8 text-[#006B8A]" /> Sifarişlərin İdarəedilməsi
+                 <CalendarCheck className="w-8 h-8 text-[#006B8A]" /> SifariÅŸlÉ™rin Ä°darÉ™edilmÉ™si
                </motion.h1>
-               <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-slate-500 font-medium tracking-wide uppercase text-xs">Sistemdəki bütün satış və icarə əməliyyatlarına nəzarət edin</motion.p>
+               <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-slate-500 font-medium tracking-wide uppercase text-xs">SistemdÉ™ki bÃ¼tÃ¼n satÄ±ÅŸ vÉ™ icarÉ™ É™mÉ™liyyatlarÄ±na nÉ™zarÉ™t edin</motion.p>
             </div>
             
             <div className="flex items-center gap-4">
@@ -49,7 +49,7 @@ export default function AdminOrdersPage() {
                    type="text" 
                    value={search}
                    onChange={(e) => setSearch(e.target.value)}
-                   placeholder="Məhsul, Müştəri və ya Email..." 
+                   placeholder="MÉ™hsul, MÃ¼ÅŸtÉ™ri vÉ™ ya Email..." 
                    className="pl-12 pr-6 py-4 bg-zinc-900 border border-white/10 rounded-2xl focus:outline-none focus:border-[#006B8A] text-white min-w-[320px] shadow-2xl transition-all"
                  />
                </div>
@@ -61,11 +61,11 @@ export default function AdminOrdersPage() {
               <table className="w-full text-left whitespace-nowrap">
                  <thead>
                     <tr className="border-b border-white/10 text-slate-500">
-                       <th className="pb-6 font-black uppercase text-[10px] tracking-widest px-4">MƏHSUL</th>
-                       <th className="pb-6 font-black uppercase text-[10px] tracking-widest px-4">ALICI MƏLUMATLARI</th>
-                       <th className="pb-6 font-black uppercase text-[10px] tracking-widest px-4">ƏMƏLİYYAT NÖVÜ</th>
-                       <th className="pb-6 font-black uppercase text-[10px] tracking-widest px-4">MƏBLƏĞ</th>
-                       <th className="pb-6 font-black uppercase text-[10px] tracking-widest px-4">TARİX / MÜDDƏT</th>
+                       <th className="pb-6 font-black uppercase text-[10px] tracking-widest px-4">MÆHSUL</th>
+                       <th className="pb-6 font-black uppercase text-[10px] tracking-widest px-4">ALICI MÆLUMATLARI</th>
+                       <th className="pb-6 font-black uppercase text-[10px] tracking-widest px-4">ÆMÆLÄ°YYAT NÃ–VÃœ</th>
+                       <th className="pb-6 font-black uppercase text-[10px] tracking-widest px-4">MÆBLÆÄž</th>
+                       <th className="pb-6 font-black uppercase text-[10px] tracking-widest px-4">TARÄ°X / MÃœDDÆT</th>
                        <th className="pb-6 font-black uppercase text-[10px] tracking-widest px-4">STATUS</th>
                     </tr>
                  </thead>
@@ -78,7 +78,7 @@ export default function AdminOrdersPage() {
                                  <img src={item.img || "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg"} alt="img" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                                </div>
                                <div>
-                                  <div className="text-xs font-black text-[#00A3CC] uppercase tracking-tighter mb-0.5">#{item.id.slice(0,8)}</div>
+                                   <div className="text-xs font-black text-[#00A3CC] uppercase tracking-tighter mb-0.5">#{String(item.id).slice(0,8)}</div>
                                   <div className="text-white font-black text-sm">{item.title}</div>
                                </div>
                              </div>
@@ -86,36 +86,36 @@ export default function AdminOrdersPage() {
                           <td className="py-6 px-4">
                              <div className="flex flex-col gap-1">
                                 <div className="flex items-center gap-2 text-white font-bold text-sm">
-                                   <User className="w-3.5 h-3.5 text-slate-500" /> {item.user?.name || "Naməlum"}
+                                   <User className="w-3.5 h-3.5 text-slate-500" /> {item.user_email || "NamÉ™lum"}
                                 </div>
                                 <div className="flex items-center gap-2 text-slate-400 text-xs">
-                                   <Mail className="w-3.5 h-3.5 text-slate-500" /> {item.user?.email || "-"}
+                                   <Mail className="w-3.5 h-3.5 text-slate-500" /> {item.user_email || "-"}
                                 </div>
                              </div>
                           </td>
                           <td className="py-6 px-4">
-                             <span className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1.5 w-fit ${item.type === "Satınalma" ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" : "bg-[#006B8A]/10 text-[#00A3CC] border border-[#006B8A]/20"}`}>
-                                <Tag className="w-3.5 h-3.5" />
-                                {item.type === "Satınalma" ? "SATIŞ" : "İCARƏ"}
+                              <span className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1.5 w-fit ${item.type === "Satinalma" ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" : "bg-[#006B8A]/10 text-[#00A3CC] border border-[#006B8A]/20"}`}>
+                                 <Tag className="w-3.5 h-3.5" />
+                                 {item.type === "Satinalma" ? "SATIS" : "ICARE"}
                              </span>
                           </td>
                           <td className="py-6 px-4">
-                             <div className="text-white font-black text-lg">${(item.totalPrice || 0).toLocaleString()}</div>
+                             <div className="text-white font-black text-lg">${(item.total_price || 0).toLocaleString()}</div>
                           </td>
                           <td className="py-6 px-4">
                              <div className="flex flex-col gap-1">
-                                {item.type === "İcarə" ? (
+                                 {item.type === "Icare" ? (
                                    <>
                                       <div className="flex items-center gap-2 text-white text-xs font-bold">
                                          <Calendar className="w-3.5 h-3.5 text-[#00A3CC]" /> 
-                                         {new Date(item.startDate).toLocaleDateString()} - {new Date(item.endDate).toLocaleDateString()}
+                                         {new Date(item.start_date).toLocaleDateString()} - {new Date(item.end_date).toLocaleDateString()}
                                       </div>
                                    </>
                                 ) : (
-                                   <div className="text-slate-500 text-xs font-bold uppercase tracking-widest">Daimi Mülkiyyət</div>
+                                   <div className="text-slate-500 text-xs font-bold uppercase tracking-widest">Daimi MÃ¼lkiyyÉ™t</div>
                                 )}
                                 <div className="text-[10px] text-slate-600 font-black uppercase tracking-widest">
-                                   Qeydiyyat: {new Date(item.createdAt).toLocaleDateString()}
+                                   Qeydiyyat: {new Date(item.created_at).toLocaleDateString()}
                                 </div>
                              </div>
                           </td>
@@ -129,10 +129,11 @@ export default function AdminOrdersPage() {
                  </tbody>
               </table>
               {filtered.length === 0 && (
-                 <div className="text-center py-24 text-slate-500 font-black uppercase tracking-widest border-t border-white/5">Heç bir sifariş tapılmadı</div>
+                 <div className="text-center py-24 text-slate-500 font-black uppercase tracking-widest border-t border-white/5">HeÃ§ bir sifariÅŸ tapÄ±lmadÄ±</div>
               )}
             </div>
          </div>
       </div>
    );
 }
+

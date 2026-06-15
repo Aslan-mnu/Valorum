@@ -385,7 +385,7 @@ export default function CareersPage() {
                     setLoading(true);
                     const res = await submitJobApplication({ ...formData, roleTitle: selectedRole });
                     setLoading(false);
-                    if (res.success) {
+                    if ('success' in res && res.success) {
                       setSuccessMsg("Müraciətiniz uğurla göndərildi. Təşəkkür edirik!");
                       setTimeout(() => setApplyModalOpen(false), 3000);
                     } else {

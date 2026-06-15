@@ -87,11 +87,11 @@ function CheckoutContent() {
       createOrder({
         productId: pendingData.productId,
         title: pendingData.title,
-        type: isSale ? "Satınalma" : "İcarə",
-        totalPrice: totalRaw,
+        type: isSale ? "Satinalma" : "Icare",
+        totalPrice: Math.round(totalRaw),
         startDate: pendingData.startDate,
         endDate: pendingData.endDate
-      }, userEmail).then(res => {
+      }, userEmail).then((res: any) => {
         if (res.success) {
            setIsSuccess(true);
            localStorage.removeItem("pendingCheckout");
@@ -107,7 +107,7 @@ function CheckoutContent() {
              router.push("/profile");
            }, 4000);
         } else {
-           alert(t.toast_error);
+           alert(res.error || t.toast_error);
            setIsProcessing(false);
         }
       }).catch(() => {

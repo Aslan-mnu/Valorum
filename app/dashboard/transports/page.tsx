@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Car, Search, Plus, Trash2, Edit } from "lucide-react";
 import Link from "next/link";
-import { getAllVehiclesAdmin } from "@/lib/actions";
+import { getAllVehiclesAdmin, deleteVehicle } from "@/lib/actions";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function AdminTransportsPage() {
@@ -14,15 +14,26 @@ export default function AdminTransportsPage() {
    const [loading, setLoading] = useState(true);
 
    useEffect(() => {
-     const fetchData = async () => {
-       const res = await getAllVehiclesAdmin();
-       if (res.success && res.vehicles) {
-         setItems(res.vehicles);
-       }
-       setLoading(false);
-     };
      fetchData();
    }, []);
+
+   const fetchData = async () => {
+     const res = await getAllVehiclesAdmin();
+     if (res.success && res.vehicles) {
+       setItems(res.vehicles);
+     }
+     setLoading(false);
+   };
+
+   const handleDelete = async (id: number, title: string) => {
+     if (!confirm(`"${title}" silinsin?`)) return;
+     const res = await deleteVehicle(id);
+     if (res.success) {
+       setItems(items.filter(i => i.id !== id));
+     } else {
+       alert(res.error || "Silinərkən xəta baş verdi.");
+     }
+   };
 
     const filtered = items.filter(i => 
       (i.title?.toLowerCase() || "").includes(search.toLowerCase()) || 
@@ -84,12 +95,12 @@ export default function AdminTransportsPage() {
                             <td className="py-4 px-4 text-slate-400">{item.country}, {item.city}</td>
                             <td className="py-4 px-4 font-bold text-rose-400">{item.power}</td>
                             <td className="py-4 px-4 font-black text-white">${item.price.toLocaleString()}</td>
-                            <td className="py-4 px-4 text-right">
-                               <div className="flex items-center justify-end gap-2">
-                                 <button className="p-2 bg-white/5 hover:bg-[#006B8A]/20 text-[#00A3CC] rounded-lg transition-colors"><Edit className="w-4 h-4" /></button>
-                                 <button className="p-2 bg-white/5 hover:bg-red-500/20 text-red-500 rounded-lg transition-colors"><Trash2 className="w-4 h-4" /></button>
-                               </div>
-                            </td>
+                             <td className="py-4 px-4 text-right">
+                                <div className="flex items-center justify-end gap-2">
+                                  <Link href={`/dashboard/transports/edit/${item.id}`} className="p-2 bg-white/5 hover:bg-[#006B8A]/20 text-[#00A3CC] rounded-lg transition-colors inline-flex"><Edit className="w-4 h-4" /></Link>
+                                  <button onClick={() => handleDelete(item.id, item.title)} className="p-2 bg-white/5 hover:bg-red-500/20 text-red-500 rounded-lg transition-colors"><Trash2 className="w-4 h-4" /></button>
+                                </div>
+                             </td>
                          </tr>
                       ))}
                    </tbody>

@@ -1,11 +1,11 @@
-import { getVehicleById, getVehicles } from "@/lib/actions";
+import { getVehicleById, getVehicles, VehicleData } from "@/lib/actions";
 import TransportDetailsClient from "./TransportDetailsClient";
 import { notFound } from "next/navigation";
 
 export async function generateStaticParams() {
   const vehicles = await getVehicles();
-  return vehicles.map((v) => ({
-    id: v.id,
+  return vehicles.map((v: VehicleData) => ({
+    id: String(v.id),
   }));
 }
 

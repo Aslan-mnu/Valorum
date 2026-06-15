@@ -19,11 +19,12 @@ export default function AddPropertyPage() {
    const fileInputRef = useRef<HTMLInputElement>(null);
    
    const CATEGORIES = [t.all_prop_cat_premium, t.all_prop_cat_penthouse, t.all_prop_cat_smart, t.all_prop_cat_sea, t.all_prop_cat_office, t.all_prop_cat_land];
+   const STATUS_OPTIONS = ["satilir", "kiraye"];
 
    const [formData, setFormData] = useState({
       title: "",
       category: CATEGORIES[0],
-      status: t.word_sale,
+      status: "satilir",
       city: "",
       country: t.word_azerbaijan,
       price: "",
@@ -123,18 +124,18 @@ export default function AddPropertyPage() {
 
                   <div>
                      <label className="block text-xs font-black text-slate-500 uppercase tracking-widest mb-3">{t.admin_add_label_status}</label>
-                     <div className="flex gap-4 p-1 bg-black/40 border border-white/10 rounded-2xl">
-                        {[t.word_sale, t.word_rent].map(s => (
-                           <button 
-                             key={s}
-                             type="button"
-                             onClick={() => setFormData({...formData, status: s})}
-                             className={`flex-1 py-3 rounded-xl font-bold transition-all ${formData.status === s ? 'bg-amber-500 text-black' : 'text-slate-400 hover:text-white'}`}
-                           >
-                              {s}
-                           </button>
-                        ))}
-                     </div>
+                      <div className="flex gap-4 p-1 bg-black/40 border border-white/10 rounded-2xl">
+                         {STATUS_OPTIONS.map(s => (
+                            <button
+                              key={s}
+                              type="button"
+                              onClick={() => setFormData({...formData, status: s})}
+                              className={`flex-1 py-3 rounded-xl font-bold transition-all ${formData.status === s ? 'bg-amber-500 text-black' : 'text-slate-400 hover:text-white'}`}
+                            >
+                               {s === "satilir" ? t.word_sale : t.word_rent}
+                            </button>
+                         ))}
+                      </div>
                   </div>
 
                   <div>

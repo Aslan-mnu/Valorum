@@ -1,11 +1,11 @@
-import { getPropertyById, getProperties } from "@/lib/actions";
+import { getPropertyById, getProperties, PropertyData } from "@/lib/actions";
 import PropertyDetailsClient from "./PropertyDetailsClient";
 import { notFound } from "next/navigation";
 
 export async function generateStaticParams() {
   const properties = await getProperties();
-  return properties.map((p) => ({
-    id: p.id,
+  return properties.map((p: PropertyData) => ({
+    id: String(p.id),
   }));
 }
 

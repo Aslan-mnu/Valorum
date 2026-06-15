@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -7,7 +7,7 @@ import { Camera, Lock, Mail, ShieldCheck, Clock, CalendarRange, Car, LogOut, Che
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import { getAllUsers, requestSellerStatus, getOrdersByUserEmail } from "@/lib/actions";
+import { getProfile, requestSellerStatus, getOrdersByUserEmail } from "@/lib/actions";
 
 export default function ProfilePage() {
   const { t } = useLanguage();
@@ -60,23 +60,20 @@ export default function ProfilePage() {
 
     if (storedEmail) {
       
-      getAllUsers().then(res => {
-         if (res.success && res.users) {
-            const me = res.users.find((u: any) => u.email === storedEmail);
-            if (me) {
-               setSellerStatus(me.sellerRequestStatus);
-               if (me.jobTitle) setJobTitle(me.jobTitle);
-               if (me.role === "seller") setIsSeller(true);
-               
-               if (me.plan) {
-                 setUserPlan(me.plan);
-                 localStorage.setItem("userPlan", me.plan);
-               }
+      getProfile().then((res: any) => {
+         if (res.success && res.user) {
+            const me = res.user;
+            setSellerStatus(me.seller_request_status);
+            if (me.job_title) setJobTitle(me.job_title);
+            if (me.role === "seller") setIsSeller(true);
+            if (me.plan) {
+              setUserPlan(me.plan);
+              localStorage.setItem("userPlan", me.plan);
             }
          }
       });
 
-      getOrdersByUserEmail(storedEmail).then(res => {
+      getOrdersByUserEmail(storedEmail).then((res: any) => {
          if (res.success && res.orders) {
             setUserOrders(res.orders);
          }
@@ -94,9 +91,9 @@ export default function ProfilePage() {
     setRequestLoading(false);
     if (res.success) {
       setSellerStatus("PENDING");
-      alert("Müraciətiniz göndərildi. Admin tərəfindən təsdiqlənməsini gözləyin.");
+      alert("MÃ¼raciÉ™tiniz gÃ¶ndÉ™rildi. Admin tÉ™rÉ™findÉ™n tÉ™sdiqlÉ™nmÉ™sini gÃ¶zlÉ™yin.");
     } else {
-      alert(res.error || "Xəta baş verdi.");
+      alert(res.error || "XÉ™ta baÅŸ verdi.");
     }
   };
 
@@ -209,7 +206,7 @@ export default function ProfilePage() {
                        </span>
                        {userPlan === "BASIC" && (
                          <Link href="/partnership" className="text-[10px] font-black text-amber-500 hover:text-amber-400 uppercase tracking-widest underline underline-offset-4 decoration-amber-500/30 transition-all">
-                           {t.btn_upgrade_plan || "Planı Yüksəlt"}
+                           {t.btn_upgrade_plan || "PlanÄ± YÃ¼ksÉ™lt"}
                          </Link>
                        )}
                     </div>
@@ -223,7 +220,7 @@ export default function ProfilePage() {
                       <div className="flex flex-col">
                          <span className="text-xs font-black text-slate-500 uppercase tracking-widest mb-1">Hesab Statusu</span>
                          <span className="text-sm font-black text-white">
-                           {isSeller ? "Rəsmi Tərəfdaş (Satıcı)" : jobTitle ? "Rəsmi Əməkdaş" : "Standart İstifadəçi"}
+                           {isSeller ? "RÉ™smi TÉ™rÉ™fdaÅŸ (SatÄ±cÄ±)" : jobTitle ? "RÉ™smi ÆmÉ™kdaÅŸ" : "Standart Ä°stifadÉ™Ã§i"}
                          </span>
                       </div>
                       <div className={`p-2 rounded-xl ${(isSeller || jobTitle) ? 'bg-emerald-500/10 text-emerald-500' : 'bg-slate-500/10 text-slate-500'}`}>
@@ -233,7 +230,7 @@ export default function ProfilePage() {
 
                    {jobTitle && (
                       <div className="pt-2 border-t border-white/5">
-                         <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-1">Vəzifə</span>
+                         <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-1">VÉ™zifÉ™</span>
                          <span className="text-sm font-bold text-[#00A3CC]">{jobTitle}</span>
                       </div>
                    )}
@@ -243,19 +240,19 @@ export default function ProfilePage() {
                          {sellerStatus === "PENDING" ? (
                             <div className="flex items-center gap-3 bg-amber-500/10 border border-amber-500/20 p-3 rounded-xl">
                                <Clock className="w-4 h-4 text-amber-500 animate-pulse" />
-                               <span className="text-[10px] font-black text-amber-500 uppercase tracking-widest text-wrap">Müraciətiniz nəzərdən keçirilir...</span>
+                               <span className="text-[10px] font-black text-amber-500 uppercase tracking-widest text-wrap">MÃ¼raciÉ™tiniz nÉ™zÉ™rdÉ™n keÃ§irilir...</span>
                             </div>
                          ) : sellerStatus === "REJECTED" ? (
                             <div className="flex flex-col gap-3">
                                <div className="flex items-center gap-3 bg-red-500/10 border border-red-500/20 p-3 rounded-xl">
                                   <AlertCircle className="w-4 h-4 text-red-500" />
-                                  <span className="text-[10px] font-black text-red-500 uppercase tracking-widest">Maalesef müraciətiniz rədd edildi.</span>
+                                  <span className="text-[10px] font-black text-red-500 uppercase tracking-widest">Maalesef mÃ¼raciÉ™tiniz rÉ™dd edildi.</span>
                                </div>
                                <button 
                                  onClick={handleSellerRequest}
                                  className="w-full py-3 bg-white text-black font-black text-[10px] uppercase tracking-widest rounded-xl hover:bg-slate-100 transition-all"
                                >
-                                 Yenidən Müraciət Et
+                                 YenidÉ™n MÃ¼raciÉ™t Et
                                </button>
                             </div>
                          ) : (
@@ -264,7 +261,7 @@ export default function ProfilePage() {
                               onClick={handleSellerRequest}
                               className="w-full py-4 bg-[#004E64] hover:bg-[#006B8A] text-white font-black text-[10px] uppercase tracking-widest rounded-xl transition-all shadow-lg shadow-black/20 disabled:opacity-50"
                             >
-                              {requestLoading ? "Gözləyin..." : "Satıcı Olmaq Üçün Müraciət Et"}
+                              {requestLoading ? "GÃ¶zlÉ™yin..." : "SatÄ±cÄ± Olmaq ÃœÃ§Ã¼n MÃ¼raciÉ™t Et"}
                             </button>
                          )}
                       </div>
@@ -273,7 +270,7 @@ export default function ProfilePage() {
                    {isSeller && (
                       <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 p-2 rounded-xl justify-center">
                          <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                         <span className="text-[9px] font-black text-emerald-500 uppercase tracking-widest">Təsdiqlənmiş Hesab</span>
+                         <span className="text-[9px] font-black text-emerald-500 uppercase tracking-widest">TÉ™sdiqlÉ™nmiÅŸ Hesab</span>
                       </div>
                    )}
                 </div>
@@ -302,7 +299,7 @@ export default function ProfilePage() {
                       type={showOldPass ? "text" : "password"} 
                       value={oldPass}
                       onChange={(e) => setOldPass(e.target.value)}
-                      placeholder="••••••••" 
+                      placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" 
                       className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 pr-12 text-white focus:outline-none focus:border-[#006B8A] transition-colors placeholder:text-slate-700" 
                     />
                     <button
@@ -321,7 +318,7 @@ export default function ProfilePage() {
                       type={showNewPass ? "text" : "password"} 
                       value={newPass}
                       onChange={(e) => setNewPass(e.target.value)}
-                      placeholder="••••••••" 
+                      placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" 
                       className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 pr-12 text-white focus:outline-none focus:border-[#006B8A] transition-colors placeholder:text-slate-700" 
                     />
                     <button
@@ -383,8 +380,8 @@ export default function ProfilePage() {
                       <div className="flex-1 w-full space-y-2">
                         <div className="flex justify-between items-start">
                           <div>
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest ${order.type === "Satınalma" || order.type === "Purchase" ? "bg-emerald-500/20 text-emerald-400" : "bg-[#006B8A]/20 text-[#00A3CC]"}`}>
-                              {order.type === "Satınalma" || order.type === "Purchase" ? t.prof_order_type_sale : t.prof_order_type_rent}
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest ${order.type === "SatÄ±nalma" || order.type === "Purchase" ? "bg-emerald-500/20 text-emerald-400" : "bg-[#006B8A]/20 text-[#00A3CC]"}`}>
+                              {order.type === "SatÄ±nalma" || order.type === "Purchase" ? t.prof_order_type_sale : t.prof_order_type_rent}
                             </span>
                             <h4 className="text-lg font-black text-white mt-1 leading-tight">{order.title}</h4>
                           </div>
@@ -394,10 +391,10 @@ export default function ProfilePage() {
                         </div>
 
                         <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-400">
-                          {(order.type === "İcarə" || order.type === "Rental") && (
+                          {(order.type === "Ä°carÉ™" || order.type === "Rental") && (
                             <div className="flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded-lg">
                               <CalendarRange className="w-3.5 h-3.5 text-slate-500" />
-                              {order.startDate ? new Date(order.startDate).toLocaleDateString() : (order.start || "-")} — {order.endDate ? new Date(order.endDate).toLocaleDateString() : (order.end || "-")}
+                              {order.startDate ? new Date(order.startDate).toLocaleDateString() : (order.start || "-")} â€” {order.endDate ? new Date(order.endDate).toLocaleDateString() : (order.end || "-")}
                             </div>
                           )}
                           <div className="flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded-lg">
@@ -432,3 +429,4 @@ export default function ProfilePage() {
     </div>
   );
 }
+
